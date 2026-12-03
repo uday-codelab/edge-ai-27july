@@ -1,0 +1,73 @@
+/ {
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+	};
+
+	aliases {
+		enc-clk = &enc_clk;
+		enc-dt = &enc_dt;
+		enc-sw = &enc_sw;
+		led-green = &led_green;
+		led-yellow = &led_yellow;
+		led-red = &led_red;
+		buzzer = &buzzer_pin;
+		fan-in1 = &fan_in1_pin;
+		fan-in2 = &fan_in2_pin;
+		fan-en12 = &fan_en12_pin;
+	};
+
+	thermal_inputs {
+		compatible = "gpio-keys";
+		enc_clk: enc_clk {
+			gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "Encoder CLK";
+		};
+		enc_dt: enc_dt {
+			gpios = <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "Encoder DT";
+		};
+		enc_sw: enc_sw {
+			gpios = <&gpio0 12 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "Encoder Switch";
+		};
+	};
+
+	thermal_outputs {
+		compatible = "gpio-leds";
+		led_green: led_green {
+			gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
+			label = "Green Normal LED";
+		};
+		led_yellow: led_yellow {
+			gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+			label = "Yellow Warning LED";
+		};
+		led_red: led_red {
+			gpios = <&gpio0 18 GPIO_ACTIVE_HIGH>;
+			label = "Red Runaway LED";
+		};
+		buzzer_pin: buzzer_pin {
+			gpios = <&gpio0 19 GPIO_ACTIVE_HIGH>;
+			label = "Alert Buzzer";
+		};
+		fan_in1_pin: fan_in1_pin {
+			gpios = <&gpio0 20 GPIO_ACTIVE_HIGH>;
+			label = "Fan Motor IN1";
+		};
+		fan_in2_pin: fan_in2_pin {
+			gpios = <&gpio0 21 GPIO_ACTIVE_HIGH>;
+			label = "Fan Motor IN2";
+		};
+		fan_en12_pin: fan_en12_pin {
+			gpios = <&gpio0 22 GPIO_ACTIVE_HIGH>;
+			label = "Fan Motor EN12";
+		};
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+		label = "CDC_ACM_0";
+	};
+};

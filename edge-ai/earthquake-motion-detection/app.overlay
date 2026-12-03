@@ -1,0 +1,81 @@
+/ {
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+	};
+
+	aliases {
+		led-green = &led_green;
+		led-yellow = &led_yellow;
+		led-red = &led_red;
+		buzzer = &buzzer_pin;
+		valve-in1 = &valve_in1_pin;
+		valve-in2 = &valve_in2_pin;
+		valve-en12 = &valve_en12_pin;
+	};
+
+	seismic_outputs {
+		compatible = "gpio-leds";
+		led_green: led_green {
+			gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
+			label = "Green Normal LED";
+		};
+		led_yellow: led_yellow {
+			gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+			label = "Yellow Traffic LED";
+		};
+		led_red: led_red {
+			gpios = <&gpio0 18 GPIO_ACTIVE_HIGH>;
+			label = "Red Earthquake LED";
+		};
+		buzzer_pin: buzzer_pin {
+			gpios = <&gpio0 19 GPIO_ACTIVE_HIGH>;
+			label = "Seismic Siren Buzzer";
+		};
+		valve_in1_pin: valve_in1_pin {
+			gpios = <&gpio0 20 GPIO_ACTIVE_HIGH>;
+			label = "Valve Isolator IN1";
+		};
+		valve_in2_pin: valve_in2_pin {
+			gpios = <&gpio0 21 GPIO_ACTIVE_HIGH>;
+			label = "Valve Isolator IN2";
+		};
+		valve_en12_pin: valve_en12_pin {
+			gpios = <&gpio0 22 GPIO_ACTIVE_HIGH>;
+			label = "Valve Isolator EN12";
+		};
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+		label = "CDC_ACM_0";
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	pinctrl-0 = <&i2c0_default>;
+	pinctrl-names = "default";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+
+	mpu6050@68 {
+		compatible = "invensense,mpu6050";
+		reg = <0x68>;
+		label = "MPU6050";
+	};
+};
+
+&adc {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+};
